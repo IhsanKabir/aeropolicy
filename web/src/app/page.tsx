@@ -4,6 +4,7 @@ import { airports } from "@/data/airports";
 import { routes, penalties } from "@/data/penalties";
 import { POLICY_TYPES } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
   const airlineCount = airlines.length;
@@ -11,6 +12,15 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+      />
+
       {/* Hero */}
       <section className="text-center pt-8 pb-4">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">

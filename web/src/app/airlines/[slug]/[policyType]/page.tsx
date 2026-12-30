@@ -9,6 +9,7 @@ import { POLICY_TYPES } from "@/lib/types";
 import type { PolicyTypeName } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
 import { FlightSearchCTA, LuggageAffiliate, TravelInsuranceCTA } from "@/components/monetization/AffiliateLinks";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string; policyType: string }>;
@@ -65,6 +66,13 @@ export default async function PolicyTypePage({ params }: Props) {
     },
   }));
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Airlines", href: "/airlines" },
+    { name: airline.name, href: `/airlines/${slug}` },
+    { name: pt.label, href: `/airlines/${slug}/${policyType}` },
+  ]);
+
   // Enhanced JSON-LD for baggage pages
   const jsonLd = baggage
     ? {
@@ -82,6 +90,10 @@ export default async function PolicyTypePage({ params }: Props) {
 
   return (
     <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
       {(faqItems.length > 0 || baggage) && (
         <script
           type="application/ld+json"

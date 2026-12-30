@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAirportByCode, getTaxesForAirport, getAllAirportCodes } from "@/data/airports";
+import { AirportFlightSearch, HotelSearchCTA } from "@/components/monetization/AffiliateLinks";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ code: string }>;
@@ -48,8 +50,35 @@ export default async function AirportTaxPage({ params }: Props) {
     totalByCurrency[key] = (totalByCurrency[key] ?? 0) + tax.amount;
   }
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Airports", href: "/airports" },
+    { name: `${airportCode} — ${airport.city}`, href: `/airports/${airportCode}` },
+  ]);
+
+  const airportJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Airport",
+    name: airport.name,
+    iataCode: airportCode,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: airport.city,
+      addressCountry: airport.country,
+    },
+  };
+
   return (
     <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(airportJsonLd) }}
+      />
+
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted">
         <Link href="/" className="hover:text-foreground">Home</Link>
@@ -137,6 +166,12 @@ export default async function AirportTaxPage({ params }: Props) {
           </p>
         </div>
       )}
+
+      {/* Flight Search Affiliate */}
+      <AirportFlightSearch airportCode={airportCode} cityName={airport.city} />
+
+      {/* Hotel Search Affiliate */}
+      <HotelSearchCTA cityName={airport.city} airportCode={airportCode} />
 
       {/* Source Note */}
       <p className="text-xs text-muted">

@@ -145,3 +145,130 @@ export function TravelInsuranceCTA() {
     </div>
   );
 }
+
+/**
+ * Airport flight search — "Find flights from DAC" CTA for airport tax pages.
+ */
+export function AirportFlightSearch({
+  airportCode,
+  cityName,
+}: {
+  airportCode: string;
+  cityName: string;
+}) {
+  const url = TRAVELPAYOUTS_MARKER
+    ? `https://www.travelpayouts.com/click?shmarker=${TRAVELPAYOUTS_MARKER}&prg=skyscanner&campaign_id=1&trs=airport&origin=${airportCode}`
+    : `https://www.skyscanner.com/transport/flights/${airportCode.toLowerCase()}/`;
+
+  return (
+    <div className="rounded-xl border border-accent/20 bg-gradient-to-r from-accent-light/50 to-blue-50 p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p className="font-semibold">Flights from {cityName} ({airportCode})</p>
+          <p className="text-sm text-muted mt-0.5">
+            Compare prices to hundreds of destinations
+          </p>
+        </div>
+        <a
+          href={url}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors shrink-0"
+        >
+          Search Flights
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <p className="text-[10px] text-muted mt-2">
+        We may earn a commission when you book through our links.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Route flight search — "Find flights DAC → DXB" CTA for penalty pages.
+ */
+export function RouteFlightSearch({
+  origin,
+  destination,
+  originCity,
+  destCity,
+}: {
+  origin: string;
+  destination: string;
+  originCity?: string;
+  destCity?: string;
+}) {
+  const url = TRAVELPAYOUTS_MARKER
+    ? `https://www.travelpayouts.com/click?shmarker=${TRAVELPAYOUTS_MARKER}&prg=skyscanner&campaign_id=1&trs=route&origin=${origin}&destination=${destination}`
+    : `https://www.skyscanner.com/transport/flights/${origin.toLowerCase()}/${destination.toLowerCase()}/`;
+
+  const displayOrigin = originCity ? `${originCity} (${origin})` : origin;
+  const displayDest = destCity ? `${destCity} (${destination})` : destination;
+
+  return (
+    <div className="rounded-xl border border-accent/20 bg-gradient-to-r from-accent-light/50 to-blue-50 p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p className="font-semibold">{displayOrigin} → {displayDest}</p>
+          <p className="text-sm text-muted mt-0.5">
+            Compare fares across airlines for this route
+          </p>
+        </div>
+        <a
+          href={url}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors shrink-0"
+        >
+          Compare Fares
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <p className="text-[10px] text-muted mt-2">
+        We may earn a commission when you book through our links.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Hotel booking CTA — for airport pages linking to Booking.com via Travelpayouts.
+ */
+export function HotelSearchCTA({
+  cityName,
+  airportCode,
+}: {
+  cityName: string;
+  airportCode: string;
+}) {
+  const url = TRAVELPAYOUTS_MARKER
+    ? `https://www.travelpayouts.com/click?shmarker=${TRAVELPAYOUTS_MARKER}&prg=booking&campaign_id=1&trs=hotel&city=${encodeURIComponent(cityName)}`
+    : `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(cityName + " airport")}`;
+
+  return (
+    <div className="rounded-xl border border-purple-200 bg-purple-50 p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p className="font-semibold text-purple-900">Hotels near {airportCode}</p>
+          <p className="text-sm text-purple-700 mt-0.5">
+            Find accommodation near {cityName} airport
+          </p>
+        </div>
+        <a
+          href={url}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-800 transition-colors shrink-0"
+        >
+          Find Hotels
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <p className="text-[10px] text-purple-600 mt-2">
+        We may earn a commission when you book through our links.
+      </p>
+    </div>
+  );
+}

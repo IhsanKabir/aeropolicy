@@ -10,7 +10,8 @@ import {
 } from "@/data/penalties";
 import { getAirportByCode } from "@/data/airports";
 import { AdUnit } from "@/components/monetization/AdSense";
-import { TravelInsuranceCTA } from "@/components/monetization/AffiliateLinks";
+import { TravelInsuranceCTA, RouteFlightSearch } from "@/components/monetization/AffiliateLinks";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ route: string }>;
@@ -58,11 +59,21 @@ export default async function RoutePenaltyPage({ params }: Props) {
     dateModified: "2026-12-30",
   };
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Fare Penalties", href: "/penalties" },
+    { name: route.display, href: `/penalties/${routeSlug}` },
+  ]);
+
   return (
     <div className="space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
 
       {/* Breadcrumb */}
@@ -114,6 +125,14 @@ export default async function RoutePenaltyPage({ params }: Props) {
           penalties={inbound}
         />
       )}
+
+      {/* Route Flight Search Affiliate */}
+      <RouteFlightSearch
+        origin={route.origin}
+        destination={route.destination}
+        originCity={originAirport?.city}
+        destCity={destAirport?.city}
+      />
 
       {/* Ad Unit */}
       <AdUnit slot="penalty-mid" format="horizontal" className="my-2" />

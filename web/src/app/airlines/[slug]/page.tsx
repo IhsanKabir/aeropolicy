@@ -6,6 +6,7 @@ import { getPoliciesForAirline } from "@/data/policies";
 import { POLICY_TYPES } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
 import { FlightSearchCTA } from "@/components/monetization/AffiliateLinks";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -49,11 +50,21 @@ export default async function AirlinePage({ params }: Props) {
     },
   };
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Airlines", href: "/airlines" },
+    { name: airline.name, href: `/airlines/${slug}` },
+  ]);
+
   return (
     <div className="space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
 
       {/* Breadcrumb */}
