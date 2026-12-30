@@ -46,7 +46,7 @@ export function FlightSearchCTA({
         </a>
       </div>
       <p className="text-[10px] text-muted mt-2">
-        We may earn a commission when you book through our links. This helps keep AeroPolicy free.
+        We may earn a commission when you book through our links. This helps keep FareDecode free.
       </p>
     </div>
   );

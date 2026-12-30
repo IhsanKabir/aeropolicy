@@ -4,7 +4,7 @@ import { airports } from "@/data/airports";
 import { routes } from "@/data/penalties";
 import { POLICY_TYPES } from "@/lib/types";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aeropolicy.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://faredecode.com";
 const LAST_UPDATE = "2026-12-30";
 
 export default function sitemap(): MetadataRoute.Sitemap {

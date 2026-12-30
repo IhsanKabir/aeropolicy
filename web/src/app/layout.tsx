@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AeroPolicy — Airline Policies, Airport Taxes & Fare Rules",
-    template: "%s | AeroPolicy",
+    default: "FareDecode — Airline Policies, Airport Taxes & Fare Rules",
+    template: "%s | FareDecode",
   },
   description:
     "Structured, verified airline policy data: ADM rules, name change fees, refund policies, cancellation terms, airport taxes, and fare penalties for 50+ airlines worldwide.",
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "AeroPolicy",
-    title: "AeroPolicy — Airline Policies, Airport Taxes & Fare Rules",
+    siteName: "FareDecode",
+    title: "FareDecode — Airline Policies, Airport Taxes & Fare Rules",
     description:
       "Structured, verified airline policy data for travel professionals and travelers worldwide.",
   },
@@ -53,7 +53,7 @@ function Header() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-tight">
           <span className="text-accent text-2xl">✈</span>
-          <span>AeroPolicy</span>
+          <span>FareDecode</span>
         </Link>
         <div className="flex items-center gap-6 text-sm font-medium">
           <Link href="/airlines" className="text-muted hover:text-foreground transition-colors">
@@ -80,7 +80,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           <div>
-            <p className="font-semibold mb-2">AeroPolicy</p>
+            <p className="font-semibold mb-2">FareDecode</p>
             <p className="text-sm text-muted">
               Structured, verified airline policy data for travel professionals worldwide.
             </p>
@@ -106,12 +106,12 @@ function Footer() {
         <div className="mt-8 border-t border-border pt-4 text-center text-xs text-muted">
           <p>Data sourced from official airline publications and GDS systems. Last updated December 2026.</p>
           <p className="mt-1">
-            &copy; 2026 AeroPolicy. All rights reserved.
+            &copy; 2026 FareDecode. All rights reserved.
             {" · "}
             <Link href="/privacy" className="hover:text-foreground">Privacy Policy</Link>
           </p>
           <p className="mt-1 text-[10px]">
-            AeroPolicy contains affiliate links. We may earn commissions from qualifying purchases at no cost to you.
+            FareDecode contains affiliate links. We may earn commissions from qualifying purchases at no cost to you.
           </p>
         </div>
       </div>

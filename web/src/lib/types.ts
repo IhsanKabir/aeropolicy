@@ -1,4 +1,4 @@
-/** Core domain types for AeroPolicy */
+/** Core domain types for FareDecode */
 
 export interface Airline {
   slug: string;

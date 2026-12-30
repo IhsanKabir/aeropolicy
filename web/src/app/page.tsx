@@ -169,18 +169,18 @@ export default function HomePage() {
 
       {/* SEO Content */}
       <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-        <h2 className="text-xl font-bold mb-4">Why AeroPolicy?</h2>
+        <h2 className="text-xl font-bold mb-4">Why FareDecode?</h2>
         <div className="space-y-3 text-sm text-muted leading-relaxed">
           <p>
-            AeroPolicy provides <strong className="text-foreground">structured, verified airline policy data</strong> sourced
+            FareDecode provides <strong className="text-foreground">structured, verified airline policy data</strong> sourced
             directly from official airline publications, GDS terminals, and industry circulars.
-            Unlike generic blog posts, every policy rule on AeroPolicy includes the specific
+            Unlike generic blog posts, every policy rule on FareDecode includes the specific
             fee amounts, timeframes, conditions, and source documents.
           </p>
           <p>
             Whether you&apos;re a <strong className="text-foreground">travel agent</strong> checking ADM thresholds before
             processing a booking, a <strong className="text-foreground">traveler</strong> looking up name change fees, or a
-            <strong className="text-foreground"> developer</strong> building travel technology — AeroPolicy gives you the exact
+            <strong className="text-foreground"> developer</strong> building travel technology — FareDecode gives you the exact
             data you need in seconds.
           </p>
         </div>

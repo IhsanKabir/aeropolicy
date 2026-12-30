@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "AeroPolicy privacy policy: how we collect, use, and protect your data. Information about cookies, advertising, and third-party services.",
+    "FareDecode privacy policy: how we collect, use, and protect your data. Information about cookies, advertising, and third-party services.",
 };
 
 export default function PrivacyPage() {
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold mt-6 mb-2">Information We Collect</h2>
           <p className="text-muted">
-            AeroPolicy does not require user registration or collect personal information directly.
+            FareDecode does not require user registration or collect personal information directly.
             We may collect non-personal information automatically when you visit our site, including:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-muted mt-2">
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold mt-6 mb-2">Affiliate Links</h2>
           <p className="text-muted">
-            AeroPolicy contains affiliate links to third-party services including
+            FareDecode contains affiliate links to third-party services including
             Skyscanner, Travelpayouts, and Amazon. When you click these links and
             make a purchase, we may earn a commission at no additional cost to you.
             These links are clearly marked with appropriate disclosures.
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold mt-6 mb-2">Data Accuracy</h2>
           <p className="text-muted">
-            AeroPolicy provides airline policy, baggage, tax, and fare penalty data
+            FareDecode provides airline policy, baggage, tax, and fare penalty data
             sourced from official airline publications and GDS systems. While we
             strive for accuracy, airline policies change frequently. Always verify
             critical information directly with the airline before making booking decisions.

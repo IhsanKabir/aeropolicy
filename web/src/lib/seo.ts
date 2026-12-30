@@ -1,4 +1,4 @@
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aeropolicy.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://faredecode.com";
 
 /**
  * Generate BreadcrumbList JSON-LD structured data.
@@ -26,7 +26,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AeroPolicy",
+    name: "FareDecode",
     url: BASE_URL,
     logo: `${BASE_URL}/icon.svg`,
     description:
@@ -42,7 +42,7 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "AeroPolicy",
+    name: "FareDecode",
     url: BASE_URL,
     potentialAction: {
       "@type": "SearchAction",

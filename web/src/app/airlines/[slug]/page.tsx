@@ -46,7 +46,7 @@ export default async function AirlinePage({ params }: Props) {
     dateModified: airline.lastVerified,
     publisher: {
       "@type": "Organization",
-      name: "AeroPolicy",
+      name: "FareDecode",
     },
   };
 
