@@ -9,6 +9,8 @@ import {
   getCarrierSlug,
 } from "@/data/penalties";
 import { getAirportByCode } from "@/data/airports";
+import { AdUnit } from "@/components/monetization/AdSense";
+import { TravelInsuranceCTA } from "@/components/monetization/AffiliateLinks";
 
 interface Props {
   params: Promise<{ route: string }>;
@@ -112,6 +114,12 @@ export default async function RoutePenaltyPage({ params }: Props) {
           penalties={inbound}
         />
       )}
+
+      {/* Ad Unit */}
+      <AdUnit slot="penalty-mid" format="horizontal" className="my-2" />
+
+      {/* Travel Insurance — relevant for penalty pages */}
+      <TravelInsuranceCTA />
 
       {/* Related Routes */}
       <section>

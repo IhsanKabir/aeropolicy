@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { AdSenseScript } from "@/components/monetization/AdSense";
+import { GoogleAnalytics } from "@/components/monetization/Analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -103,7 +105,14 @@ function Footer() {
         </div>
         <div className="mt-8 border-t border-border pt-4 text-center text-xs text-muted">
           <p>Data sourced from official airline publications and GDS systems. Last updated December 2026.</p>
-          <p className="mt-1">&copy; 2026 AeroPolicy. All rights reserved.</p>
+          <p className="mt-1">
+            &copy; 2026 AeroPolicy. All rights reserved.
+            {" · "}
+            <Link href="/privacy" className="hover:text-foreground">Privacy Policy</Link>
+          </p>
+          <p className="mt-1 text-[10px]">
+            AeroPolicy contains affiliate links. We may earn commissions from qualifying purchases at no cost to you.
+          </p>
         </div>
       </div>
     </footer>
@@ -116,6 +125,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <AdSenseScript />
+        <GoogleAnalytics />
+      </head>
       <body className="min-h-full flex flex-col">
         <Header />
         <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">

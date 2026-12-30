@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { airlines, getAirlineBySlug, getAllAirlineSlugs } from "@/data/airlines";
 import { getPoliciesForAirline } from "@/data/policies";
 import { POLICY_TYPES } from "@/lib/types";
+import { AdUnit } from "@/components/monetization/AdSense";
+import { FlightSearchCTA } from "@/components/monetization/AffiliateLinks";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -101,6 +103,12 @@ export default async function AirlinePage({ params }: Props) {
         })}
       </div>
 
+      {/* Flight Search Affiliate CTA */}
+      <FlightSearchCTA airlineName={airline.name} iataCode={airline.iataCode} />
+
+      {/* Ad Unit — top of content */}
+      <AdUnit slot="airline-top" format="horizontal" className="my-4" />
+
       {/* All Policies Summary */}
       {policies.length > 0 ? (
         <div className="space-y-4">
@@ -163,6 +171,9 @@ export default async function AirlinePage({ params }: Props) {
           </p>
         </div>
       )}
+
+      {/* Ad Unit — bottom of content */}
+      <AdUnit slot="airline-bottom" format="rectangle" className="my-4" />
 
       {/* Related Airlines */}
       <section>

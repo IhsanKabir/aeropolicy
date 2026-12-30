@@ -3,8 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAirlineBySlug, getAllAirlineSlugs } from "@/data/airlines";
 import { getPoliciesByType } from "@/data/policies";
+import { getBaggageByAirline } from "@/data/baggage";
+import type { AirlineBaggage } from "@/data/baggage";
 import { POLICY_TYPES } from "@/lib/types";
 import type { PolicyTypeName } from "@/lib/types";
+import { AdUnit } from "@/components/monetization/AdSense";
+import { FlightSearchCTA, LuggageAffiliate, TravelInsuranceCTA } from "@/components/monetization/AffiliateLinks";
 
 interface Props {
   params: Promise<{ slug: string; policyType: string }>;
@@ -28,6 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pt = POLICY_TYPES.find((p) => p.slug === policyType);
   if (!airline || !pt) return { title: "Not Found" };
 
+  if (policyType === "baggage") {
+    const baggage = getBaggageByAirline(slug);
+    return {
+      title: `${airline.name} Baggage Allowance ${2026} — Carry-On & Checked Bag Fees`,
+      description: `${airline.name} (${airline.iataCode}) baggage allowance by cabin class: carry-on size ${baggage?.carryOn.dimensionsCm ?? ""}, checked bag limits, overweight fees, and fare family differences. Updated ${airline.lastVerified}.`,
+    };
+  }
+
   return {
     title: `${airline.name} ${pt.label} — Fees, Rules & Conditions`,
     description: `${airline.name} (${airline.iataCode}) ${pt.label.toLowerCase()}: fees, conditions, timeframes, and exceptions. Verified data from official airline publications.`,
@@ -41,6 +53,7 @@ export default async function PolicyTypePage({ params }: Props) {
   if (!airline || !pt) notFound();
 
   const policies = getPoliciesByType(slug, policyType);
+  const baggage = policyType === "baggage" ? getBaggageByAirline(slug) : undefined;
 
   // FAQ JSON-LD for rich snippets
   const faqItems = policies.map((p) => ({
@@ -52,15 +65,24 @@ export default async function PolicyTypePage({ params }: Props) {
     },
   }));
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems,
-  };
+  // Enhanced JSON-LD for baggage pages
+  const jsonLd = baggage
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: `${airline.name} Baggage Allowance ${2026}`,
+        description: `Carry-on and checked baggage allowances for ${airline.name} by cabin class and fare type`,
+        dateModified: airline.lastVerified,
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqItems,
+      };
 
   return (
     <div className="space-y-8">
-      {faqItems.length > 0 && (
+      {(faqItems.length > 0 || baggage) && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -83,20 +105,37 @@ export default async function PolicyTypePage({ params }: Props) {
         <div className="flex items-center gap-3 mb-2">
           <span className="text-3xl">{pt.icon}</span>
           <h1 className="text-3xl font-bold">
-            {airline.name} {pt.label}
+            {airline.name} {baggage ? `Baggage Allowance ${2026}` : pt.label}
           </h1>
         </div>
         <p className="text-muted">
-          {airline.iataCode} &middot; {pt.description}
+          {airline.iataCode} &middot; {baggage ? `${baggage.baggageSystem === "piece" ? "Piece" : "Weight"} concept airline` : pt.description}
         </p>
         <p className="text-xs text-muted mt-1">
           Last verified: {airline.lastVerified}
         </p>
       </div>
 
-      {/* Policy Rules */}
+      {/* Ad Unit — top */}
+      <AdUnit slot="policy-top" format="horizontal" className="my-2" />
+
+      {/* Structured Baggage Data */}
+      {baggage && <BaggageSection baggage={baggage} airlineName={airline.name} />}
+
+      {/* Luggage affiliate on baggage pages */}
+      {baggage && (
+        <LuggageAffiliate cabinSize={baggage.carryOn.dimensionsCm} />
+      )}
+
+      {/* Travel insurance CTA on cancellation/refund pages */}
+      {(policyType === "cancellation" || policyType === "refund") && (
+        <TravelInsuranceCTA />
+      )}
+
+      {/* Policy Rules (shown below baggage tables if both exist, or as main content) */}
       {policies.length > 0 ? (
         <div className="space-y-4">
+          {baggage && <h2 className="text-xl font-bold">Additional Baggage Policy Details</h2>}
           {policies.map((rule) => (
             <article
               key={rule.id}
@@ -188,6 +227,12 @@ export default async function PolicyTypePage({ params }: Props) {
         </div>
       )}
 
+      {/* Flight Search CTA */}
+      <FlightSearchCTA airlineName={airline.name} iataCode={airline.iataCode} />
+
+      {/* Ad Unit — bottom */}
+      <AdUnit slot="policy-bottom" format="rectangle" className="my-2" />
+
       {/* Other Policy Types for This Airline */}
       <section>
         <h2 className="text-lg font-semibold mb-3">Other {airline.name} Policies</h2>
@@ -220,6 +265,192 @@ export default async function PolicyTypePage({ params }: Props) {
           View Comparison &rarr;
         </Link>
       </div>
+    </div>
+  );
+}
+
+/* ── Structured Baggage Section ─────────────────────────────── */
+
+function BaggageSection({
+  baggage,
+  airlineName,
+}: {
+  baggage: AirlineBaggage;
+  airlineName: string;
+}) {
+  const cabinLabels = { economy: "Economy", business: "Business", first: "First" } as const;
+  const cabins = [...new Set(baggage.allowances.map((a) => a.cabin))] as Array<
+    "economy" | "business" | "first"
+  >;
+
+  return (
+    <div className="space-y-8">
+      {/* Carry-On Quick Summary */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-border bg-surface p-4 text-center">
+          <p className="text-xs text-muted uppercase tracking-wider mb-1">Carry-On Size</p>
+          <p className="text-lg font-bold text-accent">{baggage.carryOn.dimensionsCm}</p>
+          <p className="text-xs text-muted">{baggage.carryOn.dimensionsIn} in</p>
+        </div>
+        <div className="rounded-xl border border-border bg-surface p-4 text-center">
+          <p className="text-xs text-muted uppercase tracking-wider mb-1">Carry-On Weight</p>
+          <p className="text-lg font-bold text-accent">{baggage.carryOn.weightKg} kg</p>
+          <p className="text-xs text-muted">{baggage.carryOn.weightLb} lb</p>
+        </div>
+        <div className="rounded-xl border border-border bg-surface p-4 text-center">
+          <p className="text-xs text-muted uppercase tracking-wider mb-1">Personal Item</p>
+          <p className="text-lg font-bold text-accent">{baggage.carryOn.personalItem ? "Yes" : "No"}</p>
+          {baggage.carryOn.personalItemDimensions && (
+            <p className="text-xs text-muted">{baggage.carryOn.personalItemDimensions}</p>
+          )}
+        </div>
+      </div>
+
+      {/* Checked Baggage Allowance Table */}
+      <section>
+        <h2 className="text-xl font-bold mb-1">Checked Baggage Allowance</h2>
+        <p className="text-xs text-muted mb-4">
+          {baggage.baggageSystem === "piece" ? "Piece concept" : "Weight concept"} &middot; Allowances vary by fare family and cabin class
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-surface border-b border-border">
+                <th className="px-4 py-2.5 text-left font-semibold">Cabin / Fare</th>
+                <th className="px-3 py-2.5 text-center font-semibold">Free Bags</th>
+                <th className="px-3 py-2.5 text-center font-semibold">Weight Limit</th>
+                {baggage.baggageSystem === "weight" && (
+                  <th className="px-3 py-2.5 text-center font-semibold">Total Allowance</th>
+                )}
+                <th className="px-3 py-2.5 text-center font-semibold">Extra Bag Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cabins.map((cabin) => {
+                const cabinAllowances = baggage.allowances.filter((a) => a.cabin === cabin);
+                return cabinAllowances.map((a, idx) => (
+                  <tr
+                    key={`${cabin}-${idx}`}
+                    className="border-b border-border last:border-0 hover:bg-surface/80"
+                  >
+                    {idx === 0 ? (
+                      <td className="px-4 py-2.5 font-medium align-top" rowSpan={cabinAllowances.length}>
+                        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold mr-2 ${
+                          cabin === "first" ? "bg-amber-100 text-amber-800" :
+                          cabin === "business" ? "bg-blue-100 text-blue-800" :
+                          "bg-gray-100 text-gray-800"
+                        }`}>
+                          {cabinLabels[cabin]}
+                        </span>
+                        {a.fareFamily && <span className="text-muted text-xs">{a.fareFamily}</span>}
+                      </td>
+                    ) : (
+                      <td className="px-4 py-2.5">
+                        {a.fareFamily && <span className="text-muted text-xs ml-16">{a.fareFamily}</span>}
+                      </td>
+                    )}
+                    <td className="px-3 py-2.5 text-center">
+                      {a.checkedBags === 0 ? (
+                        <span className="text-red-600 font-medium">None</span>
+                      ) : (
+                        <span className="font-semibold">{a.checkedBags} {a.checkedBags === 1 ? "bag" : "bags"}</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 text-center">
+                      {a.checkedWeightKg > 0 ? (
+                        <span>{a.checkedWeightKg} kg ({a.checkedWeightLb} lb) each</span>
+                      ) : (
+                        <span className="text-muted">—</span>
+                      )}
+                    </td>
+                    {baggage.baggageSystem === "weight" && (
+                      <td className="px-3 py-2.5 text-center">
+                        {a.totalWeightKg ? (
+                          <span className="font-semibold text-accent">{a.totalWeightKg} kg total</span>
+                        ) : (
+                          <span className="text-muted">—</span>
+                        )}
+                      </td>
+                    )}
+                    <td className="px-3 py-2.5 text-center">
+                      {a.extraBagFee ? (
+                        <span className="text-orange-700 text-xs">{a.extraBagFee}</span>
+                      ) : (
+                        <span className="text-muted text-xs">Per route</span>
+                      )}
+                    </td>
+                  </tr>
+                ));
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Overweight & Oversize Fees */}
+      {(baggage.overweightFees.length > 0 || baggage.oversizeFees.length > 0) && (
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {baggage.overweightFees.length > 0 && (
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <h3 className="font-semibold mb-3">Overweight Fees</h3>
+              <div className="space-y-2">
+                {baggage.overweightFees.map((f, i) => (
+                  <div key={i} className="flex justify-between items-center text-sm">
+                    <span className="text-muted">{f.weightRangeKg}</span>
+                    <span className="font-medium text-red-700">{f.currency} {f.fee}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {baggage.oversizeFees.length > 0 && (
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <h3 className="font-semibold mb-3">Oversize Fees</h3>
+              <div className="space-y-2">
+                {baggage.oversizeFees.map((f, i) => (
+                  <div key={i} className="flex justify-between items-center text-sm">
+                    <span className="text-muted">{f.dimensionRange}</span>
+                    <span className="font-medium text-red-700">{f.currency} {f.fee}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Additional Info */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="rounded-xl border border-border bg-surface p-5">
+          <h3 className="font-semibold mb-2">Infant Baggage</h3>
+          <p className="text-sm text-muted">{baggage.infantAllowance}</p>
+        </div>
+        <div className="rounded-xl border border-border bg-surface p-5">
+          <h3 className="font-semibold mb-2">Sports Equipment</h3>
+          <p className="text-sm text-muted">{baggage.sportEquipmentNote}</p>
+        </div>
+      </section>
+
+      {/* SEO Content */}
+      <section className="rounded-xl border border-border bg-surface p-6">
+        <h2 className="text-lg font-bold mb-3">About {airlineName} Baggage Policy</h2>
+        <div className="space-y-2 text-sm text-muted leading-relaxed">
+          <p>
+            {airlineName} uses a <strong className="text-foreground">{baggage.baggageSystem} concept</strong> for
+            baggage allowances{baggage.baggageSystem === "piece"
+              ? ", meaning each passenger receives a set number of bags with per-piece weight limits"
+              : ", meaning the total weight of all bags combined determines the allowance"}.
+            Allowances vary by cabin class and fare family.
+          </p>
+          <p>
+            Carry-on baggage must not exceed <strong className="text-foreground">{baggage.carryOn.dimensionsCm} cm</strong> ({baggage.carryOn.dimensionsIn} in)
+            and <strong className="text-foreground">{baggage.carryOn.weightKg} kg</strong> ({baggage.carryOn.weightLb} lb).
+            {baggage.carryOn.personalItem
+              ? ` A personal item (${baggage.carryOn.personalItemDimensions?.toLowerCase() ?? "small bag"}) is allowed in addition to the carry-on.`
+              : " No separate personal item is included beyond the carry-on allowance."}
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

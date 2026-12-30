@@ -152,7 +152,7 @@ export const airlines: Airline[] = [
     iataCode: "6E",
     country: "India",
     region: "South Asia",
-    policyTypes: ["booking", "refund", "cancellation", "reissue"],
+    policyTypes: ["booking", "refund", "cancellation", "baggage", "reissue"],
     lastVerified: "2026-12-18",
   },
   {
@@ -161,7 +161,7 @@ export const airlines: Airline[] = [
     iataCode: "UL",
     country: "Sri Lanka",
     region: "South Asia",
-    policyTypes: ["booking", "refund", "cancellation", "reissue"],
+    policyTypes: ["booking", "refund", "cancellation", "baggage", "reissue"],
     lastVerified: "2026-12-15",
   },
   {
@@ -170,7 +170,7 @@ export const airlines: Airline[] = [
     iataCode: "G9",
     country: "UAE",
     region: "Middle East",
-    policyTypes: ["booking", "refund", "cancellation", "reissue"],
+    policyTypes: ["booking", "refund", "cancellation", "baggage", "reissue"],
     lastVerified: "2026-12-14",
   },
   {
@@ -197,7 +197,7 @@ export const airlines: Airline[] = [
     iataCode: "RX",
     country: "Saudi Arabia",
     region: "Middle East",
-    policyTypes: ["booking", "refund", "cancellation", "reissue"],
+    policyTypes: ["booking", "refund", "cancellation", "baggage", "reissue"],
     lastVerified: "2026-12-16",
   },
   {
@@ -206,7 +206,7 @@ export const airlines: Airline[] = [
     iataCode: "H9",
     country: "Nepal",
     region: "South Asia",
-    policyTypes: ["booking", "refund", "cancellation", "reissue"],
+    policyTypes: ["booking", "refund", "cancellation", "baggage", "reissue"],
     lastVerified: "2026-12-10",
   },
   {

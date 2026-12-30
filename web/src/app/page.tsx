@@ -3,6 +3,7 @@ import { airlines } from "@/data/airlines";
 import { airports } from "@/data/airports";
 import { routes, penalties } from "@/data/penalties";
 import { POLICY_TYPES } from "@/lib/types";
+import { AdUnit } from "@/components/monetization/AdSense";
 
 export default function HomePage() {
   const airlineCount = airlines.length;
@@ -77,6 +78,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Ad Unit — mid page */}
+      <AdUnit slot="home-mid" format="horizontal" className="my-2" />
 
       {/* Airlines Grid */}
       <section>
