@@ -22,3 +22,28 @@ export function GoogleAnalytics() {
     </>
   );
 }
+
+/**
+ * Travelpayouts Drive script — auto-monetizes outbound travel links.
+ * Only renders when NEXT_PUBLIC_TRAVELPAYOUTS_MARKER is set.
+ */
+export function TravelpayoutsDrive() {
+  const marker = process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER;
+  if (!marker) return null;
+
+  return (
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `
+          (function () {
+            var script = document.createElement("script");
+            script.async = 1;
+            script.setAttribute("data-cmp-ab","2");
+            script.src = 'https://emrldtp.com/NjI4OTA2.js?t=${marker}';
+            document.head.appendChild(script);
+          })();
+        `,
+      }}
+    />
+  );
+}

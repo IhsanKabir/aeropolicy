@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { AdSenseScript } from "@/components/monetization/AdSense";
-import { GoogleAnalytics } from "@/components/monetization/Analytics";
+import { GoogleAnalytics, TravelpayoutsDrive } from "@/components/monetization/Analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -128,6 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <AdSenseScript />
         <GoogleAnalytics />
+        <TravelpayoutsDrive />
       </head>
       <body className="min-h-full flex flex-col">
         <Header />
