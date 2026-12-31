@@ -10,7 +10,7 @@ import {
 } from "@/data/penalties";
 import { getAirportByCode } from "@/data/airports";
 import { AdUnit } from "@/components/monetization/AdSense";
-import { TravelInsuranceCTA, RouteFlightSearch } from "@/components/monetization/AffiliateLinks";
+import { TravelInsuranceCTA, RouteFlightSearch, TripComCTA, BookingPartnerStrip } from "@/components/monetization/AffiliateLinks";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
@@ -138,6 +138,17 @@ export default async function RoutePenaltyPage({ params }: Props) {
         originCity={originAirport?.city}
         destCity={destAirport?.city}
       />
+
+      {/* Trip.com CTA */}
+      <TripComCTA
+        origin={route.origin}
+        destination={route.destination}
+        originCity={originAirport?.city}
+        destCity={destAirport?.city}
+      />
+
+      {/* Multi-partner comparison */}
+      <BookingPartnerStrip origin={route.origin} destination={route.destination} />
 
       {/* Ad Unit */}
       <AdUnit slot="penalty-mid" format="horizontal" className="my-2" />

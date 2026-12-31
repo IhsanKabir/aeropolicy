@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAirportByCode, getTaxesForAirport, getAllAirportCodes } from "@/data/airports";
-import { AirportFlightSearch, HotelSearchCTA } from "@/components/monetization/AffiliateLinks";
+import { AirportFlightSearch, HotelSearchCTA, AgodaHotelCTA } from "@/components/monetization/AffiliateLinks";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
@@ -171,8 +171,9 @@ export default async function AirportTaxPage({ params }: Props) {
       {/* Flight Search Affiliate */}
       <AirportFlightSearch airportCode={airportCode} cityName={airport.city} />
 
-      {/* Hotel Search Affiliate */}
+      {/* Hotel Search Affiliates */}
       <HotelSearchCTA cityName={airport.city} airportCode={airportCode} />
+      <AgodaHotelCTA cityName={airport.city} airportCode={airportCode} />
 
       {/* Source Note */}
       <p className="text-xs text-muted">

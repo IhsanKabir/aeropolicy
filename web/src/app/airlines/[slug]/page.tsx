@@ -5,7 +5,7 @@ import { airlines, getAirlineBySlug, getAllAirlineSlugs } from "@/data/airlines"
 import { getPoliciesForAirline } from "@/data/policies";
 import { POLICY_TYPES } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
-import { FlightSearchCTA } from "@/components/monetization/AffiliateLinks";
+import { FlightSearchCTA, BookingPartnerStrip } from "@/components/monetization/AffiliateLinks";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
@@ -183,6 +183,9 @@ export default async function AirlinePage({ params }: Props) {
           </p>
         </div>
       )}
+
+      {/* Multi-partner booking comparison */}
+      <BookingPartnerStrip airlineName={airline.name} iataCode={airline.iataCode} />
 
       {/* Ad Unit — bottom of content */}
       <AdUnit slot="airline-bottom" format="rectangle" className="my-4" />
