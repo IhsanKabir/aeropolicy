@@ -9,25 +9,25 @@ export const airports: Airport[] = [
   { code: "BKK", name: "Suvarnabhumi Airport", city: "Bangkok", country: "Thailand", taxCount: 5 },
   { code: "KUL", name: "Kuala Lumpur International Airport", city: "Kuala Lumpur", country: "Malaysia", taxCount: 5 },
   { code: "DXB", name: "Dubai International Airport", city: "Dubai", country: "UAE", taxCount: 5 },
-  { code: "JED", name: "King Abdulaziz International Airport", city: "Jeddah", country: "Saudi Arabia", taxCount: 0 },
-  { code: "RUH", name: "King Khalid International Airport", city: "Riyadh", country: "Saudi Arabia", taxCount: 0 },
+  { code: "JED", name: "King Abdulaziz International Airport", city: "Jeddah", country: "Saudi Arabia", taxCount: 4 },
+  { code: "RUH", name: "King Khalid International Airport", city: "Riyadh", country: "Saudi Arabia", taxCount: 4 },
   { code: "DEL", name: "Indira Gandhi International Airport", city: "New Delhi", country: "India", taxCount: 5 },
-  { code: "BOM", name: "Chhatrapati Shivaji Maharaj International Airport", city: "Mumbai", country: "India", taxCount: 0 },
+  { code: "BOM", name: "Chhatrapati Shivaji Maharaj International Airport", city: "Mumbai", country: "India", taxCount: 5 },
   { code: "LHR", name: "London Heathrow Airport", city: "London", country: "United Kingdom", taxCount: 5 },
   { code: "JFK", name: "John F. Kennedy International Airport", city: "New York", country: "United States", taxCount: 5 },
   { code: "HKG", name: "Hong Kong International Airport", city: "Hong Kong", country: "Hong Kong", taxCount: 5 },
   { code: "MCT", name: "Muscat International Airport", city: "Muscat", country: "Oman", taxCount: 5 },
   { code: "KWI", name: "Kuwait International Airport", city: "Kuwait City", country: "Kuwait", taxCount: 5 },
-  { code: "CAN", name: "Guangzhou Baiyun International Airport", city: "Guangzhou", country: "China", taxCount: 0 },
-  { code: "CCU", name: "Netaji Subhas Chandra Bose International Airport", city: "Kolkata", country: "India", taxCount: 0 },
-  { code: "MNL", name: "Ninoy Aquino International Airport", city: "Manila", country: "Philippines", taxCount: 0 },
-  { code: "NRT", name: "Narita International Airport", city: "Tokyo", country: "Japan", taxCount: 0 },
-  { code: "SHJ", name: "Sharjah International Airport", city: "Sharjah", country: "UAE", taxCount: 0 },
-  { code: "AUH", name: "Abu Dhabi International Airport", city: "Abu Dhabi", country: "UAE", taxCount: 0 },
+  { code: "CAN", name: "Guangzhou Baiyun International Airport", city: "Guangzhou", country: "China", taxCount: 4 },
+  { code: "CCU", name: "Netaji Subhas Chandra Bose International Airport", city: "Kolkata", country: "India", taxCount: 5 },
+  { code: "MNL", name: "Ninoy Aquino International Airport", city: "Manila", country: "Philippines", taxCount: 4 },
+  { code: "NRT", name: "Narita International Airport", city: "Tokyo", country: "Japan", taxCount: 4 },
+  { code: "SHJ", name: "Sharjah International Airport", city: "Sharjah", country: "UAE", taxCount: 4 },
+  { code: "AUH", name: "Abu Dhabi International Airport", city: "Abu Dhabi", country: "UAE", taxCount: 4 },
   { code: "MLE", name: "Velana International Airport", city: "Male", country: "Maldives", taxCount: 5 },
   { code: "KTM", name: "Tribhuvan International Airport", city: "Kathmandu", country: "Nepal", taxCount: 5 },
-  { code: "DMM", name: "King Fahd International Airport", city: "Dammam", country: "Saudi Arabia", taxCount: 0 },
-  { code: "MAA", name: "Chennai International Airport", city: "Chennai", country: "India", taxCount: 0 },
+  { code: "DMM", name: "King Fahd International Airport", city: "Dammam", country: "Saudi Arabia", taxCount: 4 },
+  { code: "MAA", name: "Chennai International Airport", city: "Chennai", country: "India", taxCount: 5 },
 ];
 
 /** Airport tax data — populated from GDS/TravelportAuto exports */
@@ -136,6 +136,75 @@ export const airportTaxes: AirportTax[] = [
   { airportCode: "KTM", airportName: "Tribhuvan Intl", country: "Nepal", taxCode: "NQ", taxName: "Passenger Service Charge", amount: 400.00, currency: "NPR", category: "Airport", status: "current" },
   { airportCode: "KTM", airportName: "Tribhuvan Intl", country: "Nepal", taxCode: "OW", taxName: "Security Charge", amount: 200.00, currency: "NPR", category: "Security", status: "current" },
   { airportCode: "KTM", airportName: "Tribhuvan Intl", country: "Nepal", taxCode: "TP", taxName: "Tourism Service Charge", amount: 300.00, currency: "NPR", category: "Government", status: "current" },
+
+  // ── JED - Jeddah ───────────────────────────────────────────────────
+  { airportCode: "JED", airportName: "King Abdulaziz Intl", country: "Saudi Arabia", taxCode: "ZR", taxName: "Saudi International Departure Tax", amount: 100.00, currency: "SAR", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "JED", airportName: "King Abdulaziz Intl", country: "Saudi Arabia", taxCode: "F6", taxName: "Airport Service Charge", amount: 65.00, currency: "SAR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "JED", airportName: "King Abdulaziz Intl", country: "Saudi Arabia", taxCode: "YR", taxName: "Insurance Surcharge", amount: 20.00, currency: "SAR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+  { airportCode: "JED", airportName: "King Abdulaziz Intl", country: "Saudi Arabia", taxCode: "XT", taxName: "Miscellaneous Aviation Fee", amount: 15.00, currency: "SAR", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+
+  // ── RUH - Riyadh ───────────────────────────────────────────────────
+  { airportCode: "RUH", airportName: "King Khalid Intl", country: "Saudi Arabia", taxCode: "ZR", taxName: "Saudi International Departure Tax", amount: 100.00, currency: "SAR", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "RUH", airportName: "King Khalid Intl", country: "Saudi Arabia", taxCode: "SA", taxName: "Airport Passenger Facility Charge", amount: 70.00, currency: "SAR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "RUH", airportName: "King Khalid Intl", country: "Saudi Arabia", taxCode: "YR", taxName: "Insurance Surcharge", amount: 20.00, currency: "SAR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+  { airportCode: "RUH", airportName: "King Khalid Intl", country: "Saudi Arabia", taxCode: "XT", taxName: "Miscellaneous Aviation Fee", amount: 15.00, currency: "SAR", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+
+  // ── BOM - Mumbai ───────────────────────────────────────────────────
+  { airportCode: "BOM", airportName: "Chhatrapati Shivaji Maharaj Intl", country: "India", taxCode: "IN", taxName: "User Development Fee", amount: 826.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "BOM", airportName: "Chhatrapati Shivaji Maharaj Intl", country: "India", taxCode: "JN", taxName: "Passenger Service Fee (PSF)", amount: 236.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "BOM", airportName: "Chhatrapati Shivaji Maharaj Intl", country: "India", taxCode: "WO", taxName: "Aviation Security Fee", amount: 150.00, currency: "INR", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "BOM", airportName: "Chhatrapati Shivaji Maharaj Intl", country: "India", taxCode: "K3", taxName: "GST on Air Ticket", amount: 0, currency: "INR", category: "Government", status: "current", effectiveFrom: "2024-01-01", condition: "5% of base fare" },
+  { airportCode: "BOM", airportName: "Chhatrapati Shivaji Maharaj Intl", country: "India", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 450.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+
+  // ── CAN - Guangzhou ────────────────────────────────────────────────
+  { airportCode: "CAN", airportName: "Guangzhou Baiyun Intl", country: "China", taxCode: "CN", taxName: "China Airport Construction Fee", amount: 90.00, currency: "CNY", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "CAN", airportName: "Guangzhou Baiyun Intl", country: "China", taxCode: "G3", taxName: "Fuel Surcharge (Domestic)", amount: 10.00, currency: "CNY", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "International routes, varies by distance" },
+  { airportCode: "CAN", airportName: "Guangzhou Baiyun Intl", country: "China", taxCode: "XT", taxName: "Miscellaneous Taxes and Fees", amount: 50.00, currency: "CNY", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "CAN", airportName: "Guangzhou Baiyun Intl", country: "China", taxCode: "YQ", taxName: "Fuel Surcharge (International)", amount: 120.00, currency: "CNY", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+
+  // ── CCU - Kolkata ──────────────────────────────────────────────────
+  { airportCode: "CCU", airportName: "Netaji Subhas Chandra Bose Intl", country: "India", taxCode: "IN", taxName: "User Development Fee", amount: 592.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "CCU", airportName: "Netaji Subhas Chandra Bose Intl", country: "India", taxCode: "JN", taxName: "Passenger Service Fee (PSF)", amount: 236.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "CCU", airportName: "Netaji Subhas Chandra Bose Intl", country: "India", taxCode: "WO", taxName: "Aviation Security Fee", amount: 150.00, currency: "INR", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "CCU", airportName: "Netaji Subhas Chandra Bose Intl", country: "India", taxCode: "K3", taxName: "GST on Air Ticket", amount: 0, currency: "INR", category: "Government", status: "current", effectiveFrom: "2024-01-01", condition: "5% of base fare" },
+  { airportCode: "CCU", airportName: "Netaji Subhas Chandra Bose Intl", country: "India", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 400.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+
+  // ── MNL - Manila ───────────────────────────────────────────────────
+  { airportCode: "MNL", airportName: "Ninoy Aquino Intl", country: "Philippines", taxCode: "PH", taxName: "Philippine Travel Tax", amount: 1620.00, currency: "PHP", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "MNL", airportName: "Ninoy Aquino Intl", country: "Philippines", taxCode: "LI", taxName: "International Terminal Fee", amount: 550.00, currency: "PHP", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "MNL", airportName: "Ninoy Aquino Intl", country: "Philippines", taxCode: "OT", taxName: "Aviation Security Fee", amount: 200.00, currency: "PHP", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "MNL", airportName: "Ninoy Aquino Intl", country: "Philippines", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 1500.00, currency: "PHP", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+
+  // ── NRT - Tokyo Narita ─────────────────────────────────────────────
+  { airportCode: "NRT", airportName: "Narita Intl", country: "Japan", taxCode: "SW", taxName: "Japan Passenger Service Facility Charge", amount: 2090.00, currency: "JPY", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "NRT", airportName: "Narita Intl", country: "Japan", taxCode: "OI", taxName: "Security Service Fee", amount: 440.00, currency: "JPY", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "NRT", airportName: "Narita Intl", country: "Japan", taxCode: "TS", taxName: "Japan Tourism Promotion Tax", amount: 1000.00, currency: "JPY", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "NRT", airportName: "Narita Intl", country: "Japan", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 8000.00, currency: "JPY", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+
+  // ── SHJ - Sharjah ──────────────────────────────────────────────────
+  { airportCode: "SHJ", airportName: "Sharjah Intl", country: "UAE", taxCode: "AE", taxName: "UAE Departure Tax", amount: 35.00, currency: "AED", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "SHJ", airportName: "Sharjah Intl", country: "UAE", taxCode: "ZR", taxName: "Airport Service Charge", amount: 25.00, currency: "AED", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "SHJ", airportName: "Sharjah Intl", country: "UAE", taxCode: "F6", taxName: "Security Fee", amount: 7.00, currency: "AED", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "SHJ", airportName: "Sharjah Intl", country: "UAE", taxCode: "XT", taxName: "Miscellaneous Taxes and Charges", amount: 10.00, currency: "AED", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+
+  // ── AUH - Abu Dhabi ────────────────────────────────────────────────
+  { airportCode: "AUH", airportName: "Abu Dhabi Intl", country: "UAE", taxCode: "AE", taxName: "UAE Departure Tax", amount: 35.00, currency: "AED", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "AUH", airportName: "Abu Dhabi Intl", country: "UAE", taxCode: "ZR", taxName: "Airport Service Charge", amount: 35.00, currency: "AED", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "AUH", airportName: "Abu Dhabi Intl", country: "UAE", taxCode: "F6", taxName: "Security Fee", amount: 7.00, currency: "AED", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "AUH", airportName: "Abu Dhabi Intl", country: "UAE", taxCode: "XT", taxName: "Miscellaneous Taxes and Charges", amount: 15.00, currency: "AED", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+
+  // ── DMM - Dammam ───────────────────────────────────────────────────
+  { airportCode: "DMM", airportName: "King Fahd Intl", country: "Saudi Arabia", taxCode: "ZR", taxName: "Saudi International Departure Tax", amount: 100.00, currency: "SAR", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "DMM", airportName: "King Fahd Intl", country: "Saudi Arabia", taxCode: "SA", taxName: "Airport Passenger Facility Charge", amount: 65.00, currency: "SAR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "DMM", airportName: "King Fahd Intl", country: "Saudi Arabia", taxCode: "YR", taxName: "Insurance Surcharge", amount: 20.00, currency: "SAR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+  { airportCode: "DMM", airportName: "King Fahd Intl", country: "Saudi Arabia", taxCode: "XT", taxName: "Miscellaneous Aviation Fee", amount: 15.00, currency: "SAR", category: "Government", status: "current", effectiveFrom: "2024-01-01" },
+
+  // ── MAA - Chennai ──────────────────────────────────────────────────
+  { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "IN", taxName: "User Development Fee", amount: 532.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "JN", taxName: "Passenger Service Fee (PSF)", amount: 236.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "WO", taxName: "Aviation Security Fee", amount: 150.00, currency: "INR", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
+  { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "K3", taxName: "GST on Air Ticket", amount: 0, currency: "INR", category: "Government", status: "current", effectiveFrom: "2024-01-01", condition: "5% of base fare" },
+  { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 400.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
 ];
 
 export function getAirportByCode(code: string): Airport | undefined {
