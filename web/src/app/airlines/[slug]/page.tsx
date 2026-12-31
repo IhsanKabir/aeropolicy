@@ -5,7 +5,7 @@ import { airlines, getAirlineBySlug, getAllAirlineSlugs } from "@/data/airlines"
 import { getPoliciesForAirline } from "@/data/policies";
 import { POLICY_TYPES } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
-import { FlightSearchCTA, BookingPartnerStrip } from "@/components/monetization/AffiliateLinks";
+import { FlightSearchCTA } from "@/components/monetization/AffiliateLinks";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
@@ -57,6 +57,42 @@ export default async function AirlinePage({ params }: Props) {
     { name: airline.name, href: `/airlines/${slug}` },
   ]);
 
+  // Build FAQ from real policy data — targets featured snippets
+  const faqEntries: Array<{ q: string; a: string }> = [];
+  for (const pt of availableTypes) {
+    const typePolicies = policies.filter((p) => p.policyType === pt.slug);
+    if (typePolicies.length === 0) continue;
+
+    const summary = typePolicies
+      .slice(0, 3)
+      .map((p) => {
+        const fee =
+          p.penaltyAmount != null
+            ? ` (${p.penaltyCurrency ?? "USD"} ${p.penaltyAmount})`
+            : "";
+        return `${p.title}${fee}`;
+      })
+      .join("; ");
+
+    faqEntries.push({
+      q: `What is ${airline.name}'s ${pt.label.toLowerCase()} policy?`,
+      a: `${airline.name} ${pt.label.toLowerCase()} rules include: ${summary}. See the full details on FareDecode.`,
+    });
+  }
+
+  const faqJsonLd =
+    faqEntries.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqEntries.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
+
   return (
     <div className="space-y-8">
       <script
@@ -67,6 +103,12 @@ export default async function AirlinePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted">
@@ -184,8 +226,24 @@ export default async function AirlinePage({ params }: Props) {
         </div>
       )}
 
-      {/* Multi-partner booking comparison */}
-      <BookingPartnerStrip airlineName={airline.name} iataCode={airline.iataCode} />
+      {/* FAQ — matches FAQPage schema, visible for E-E-A-T */}
+      {faqEntries.length > 0 && (
+        <section>
+          <h2 className="text-xl font-semibold mb-4">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {faqEntries.map((f, i) => (
+              <details key={i} className="group rounded-xl border border-border bg-surface">
+                <summary className="cursor-pointer px-5 py-4 font-medium hover:text-accent transition-colors">
+                  {f.q}
+                </summary>
+                <div className="px-5 pb-4 text-sm text-muted leading-relaxed">
+                  {f.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Ad Unit — bottom of content */}
       <AdUnit slot="airline-bottom" format="rectangle" className="my-4" />

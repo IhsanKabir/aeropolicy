@@ -8,7 +8,7 @@ import type { AirlineBaggage } from "@/data/baggage";
 import { POLICY_TYPES } from "@/lib/types";
 import type { PolicyTypeName } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
-import { FlightSearchCTA, LuggageAffiliate, TravelInsuranceCTA, TravelAccessoriesCTA, BookingPartnerStrip } from "@/components/monetization/AffiliateLinks";
+import { FlightSearchCTA, LuggageAffiliate, TravelInsuranceCTA } from "@/components/monetization/AffiliateLinks";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
@@ -148,9 +148,6 @@ export default async function PolicyTypePage({ params }: Props) {
         <LuggageAffiliate cabinSize={baggage.carryOn.dimensionsCm} />
       )}
 
-      {/* Travel accessories on baggage pages */}
-      {baggage && <TravelAccessoriesCTA />}
-
       {/* Travel insurance CTA on cancellation/refund pages */}
       {(policyType === "cancellation" || policyType === "refund") && (
         <TravelInsuranceCTA />
@@ -260,9 +257,6 @@ export default async function PolicyTypePage({ params }: Props) {
 
       {/* Flight Search CTA */}
       <FlightSearchCTA airlineName={airline.name} iataCode={airline.iataCode} />
-
-      {/* Multi-partner booking comparison */}
-      <BookingPartnerStrip airlineName={airline.name} iataCode={airline.iataCode} />
 
       {/* Ad Unit — bottom */}
       <AdUnit slot="policy-bottom" format="rectangle" className="my-2" />

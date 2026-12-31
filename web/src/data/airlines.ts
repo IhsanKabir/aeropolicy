@@ -80,7 +80,7 @@ export const airlines: Airline[] = [
     iataCode: "FZ",
     country: "UAE",
     region: "Middle East",
-    policyTypes: ["adm", "booking", "name-change", "refund", "cancellation", "baggage"],
+    policyTypes: ["adm", "booking", "name-change", "refund", "cancellation", "baggage", "reissue"],
     lastVerified: "2026-12-07",
   },
   {
@@ -125,7 +125,7 @@ export const airlines: Airline[] = [
     iataCode: "J9",
     country: "Kuwait",
     region: "Middle East",
-    policyTypes: ["booking", "name-change", "refund", "cancellation"],
+    policyTypes: ["booking", "name-change", "refund", "cancellation", "reissue"],
     lastVerified: "2026-12-01",
   },
   {

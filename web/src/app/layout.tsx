@@ -102,6 +102,7 @@ function Footer() {
               <li><Link href="/airports" className="hover:text-foreground">Airport Taxes</Link></li>
               <li><Link href="/penalties" className="hover:text-foreground">Fare Penalties</Link></li>
               <li><Link href="/compare" className="hover:text-foreground">Policy Comparison</Link></li>
+              <li><Link href="/about" className="hover:text-foreground">About & Methodology</Link></li>
             </ul>
           </div>
           <div>
@@ -110,6 +111,9 @@ function Footer() {
               <li><Link href="/compare/adm" className="hover:text-foreground">ADM Policies</Link></li>
               <li><Link href="/compare/name-change" className="hover:text-foreground">Name Change</Link></li>
               <li><Link href="/compare/cancellation" className="hover:text-foreground">Cancellation</Link></li>
+              <li><Link href="/compare/refund" className="hover:text-foreground">Refund</Link></li>
+              <li><Link href="/compare/baggage" className="hover:text-foreground">Baggage</Link></li>
+              <li><Link href="/compare/booking" className="hover:text-foreground">Booking Rules</Link></li>
             </ul>
           </div>
         </div>

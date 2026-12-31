@@ -8,6 +8,9 @@ import { AdUnit } from "@/components/monetization/AdSense";
 import { organizationJsonLd, websiteJsonLd, canonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  title: "FareDecode — Airline Policies, Airport Taxes & Fare Penalties",
+  description:
+    "Look up verified airline ADM rules, name change fees, refund policies, airport tax breakdowns, and fare penalties. Sourced from official airline publications and GDS data.",
   alternates: {
     canonical: canonicalUrl("/"),
   },
