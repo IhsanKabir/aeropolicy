@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAirportByCode, getTaxesForAirport, getAllAirportCodes } from "@/data/airports";
+import { getAirlinesForAirport, getRoutesForAirport } from "@/data/penalties";
 import { AirportFlightSearch, HotelSearchCTA } from "@/components/monetization/AffiliateLinks";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
@@ -35,6 +36,8 @@ export default async function AirportTaxPage({ params }: Props) {
   if (!airport) notFound();
 
   const taxes = getTaxesForAirport(airportCode);
+  const servingAirlines = getAirlinesForAirport(airportCode);
+  const airportRoutes = getRoutesForAirport(airportCode);
 
   // Group taxes by category
   const grouped: Record<string, typeof taxes> = {};
@@ -173,6 +176,54 @@ export default async function AirportTaxPage({ params }: Props) {
 
       {/* Hotel Search Affiliates */}
       <HotelSearchCTA cityName={airport.city} airportCode={airportCode} />
+      {/* Airlines serving this airport */}
+      {servingAirlines.length > 0 && (
+        <section>
+          <h2 className="text-lg font-semibold mb-3">Airlines at {airportCode}</h2>
+          <div className="flex flex-wrap gap-2">
+            {servingAirlines.map((a) => (
+              a.slug ? (
+                <Link
+                  key={a.code}
+                  href={`/airlines/${a.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm hover:border-accent/30 transition-colors"
+                >
+                  <span className="font-mono text-accent font-semibold">{a.code}</span>
+                  {a.name}
+                </Link>
+              ) : (
+                <span
+                  key={a.code}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm"
+                >
+                  <span className="font-mono text-muted font-semibold">{a.code}</span>
+                  {a.name}
+                </span>
+              )
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Penalty routes from this airport */}
+      {airportRoutes.length > 0 && (
+        <section>
+          <h2 className="text-lg font-semibold mb-3">Fare Penalty Routes from {airportCode}</h2>
+          <div className="flex flex-wrap gap-2">
+            {airportRoutes.map((r) => (
+              <Link
+                key={r.slug}
+                href={`/penalties/${r.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm hover:border-accent/30 transition-colors"
+              >
+                <span className="font-mono text-accent font-semibold">{r.display}</span>
+                <span className="text-muted">{r.carrierCount} airlines</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Source Note */}
       <p className="text-xs text-muted">
         Tax data extracted from Travelport GDS FTAX commands. Rates may vary by passenger type,

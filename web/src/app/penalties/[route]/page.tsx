@@ -96,9 +96,17 @@ export default async function RoutePenaltyPage({ params }: Props) {
           {route.origin} ↔ {route.destination} Fare Penalties
         </h1>
         <p className="mt-2 text-muted">
-          {originAirport ? `${originAirport.city} (${originAirport.code})` : route.origin}
+          {originAirport ? (
+            <Link href={`/airports/${originAirport.code}`} className="hover:text-accent transition-colors">
+              {originAirport.city} ({originAirport.code})
+            </Link>
+          ) : route.origin}
           {" → "}
-          {destAirport ? `${destAirport.city} (${destAirport.code})` : route.destination}
+          {destAirport ? (
+            <Link href={`/airports/${destAirport.code}`} className="hover:text-accent transition-colors">
+              {destAirport.city} ({destAirport.code})
+            </Link>
+          ) : route.destination}
           {" · "}
           {route.carrierCount} airlines · {route.penaltyCount} fare rules
         </p>

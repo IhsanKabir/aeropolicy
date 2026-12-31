@@ -157,3 +157,27 @@ export function getCarrierName(code: string): string {
 export function getCarrierSlug(code: string): string | undefined {
   return CARRIER_SLUG_MAP[code];
 }
+
+/** Get airlines serving a specific airport (from penalty data) */
+export function getAirlinesForAirport(airportCode: string): Array<{ code: string; name: string; slug?: string }> {
+  const carriers = new Set<string>();
+  for (const p of penalties) {
+    if (p.origin === airportCode || p.destination === airportCode) {
+      carriers.add(p.carrier);
+    }
+  }
+  return Array.from(carriers)
+    .sort()
+    .map((code) => ({
+      code,
+      name: CARRIER_NAME_MAP[code] ?? code,
+      slug: CARRIER_SLUG_MAP[code],
+    }));
+}
+
+/** Get penalty routes involving a specific airport */
+export function getRoutesForAirport(airportCode: string): Route[] {
+  return routes.filter(
+    (r) => r.origin === airportCode || r.destination === airportCode
+  );
+}
