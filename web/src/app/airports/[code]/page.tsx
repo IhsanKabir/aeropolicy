@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAirportByCode, getTaxesForAirport, getAllAirportCodes } from "@/data/airports";
 import { AirportFlightSearch, HotelSearchCTA } from "@/components/monetization/AffiliateLinks";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ code: string }>;
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${airport.code} Airport Tax Rates — ${airport.name}`,
     description: `Complete tax breakdown for ${airport.name} (${airport.code}), ${airport.city}, ${airport.country}. Tax codes, amounts, categories, and status.`,
+    alternates: { canonical: canonicalUrl(`/airports/${code.toUpperCase()}`) },
   };
 }
 

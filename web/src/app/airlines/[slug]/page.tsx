@@ -6,7 +6,7 @@ import { getPoliciesForAirline } from "@/data/policies";
 import { POLICY_TYPES } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
 import { FlightSearchCTA } from "@/components/monetization/AffiliateLinks";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${airline.name} Policies — ADM, Refund, Name Change, Cancellation`,
     description: `Complete ${airline.name} (${airline.iataCode}) policy guide: ADM rules, name change fees, refund policy, cancellation terms, baggage allowances, and booking rules. Verified data from official sources.`,
+    alternates: { canonical: canonicalUrl(`/airlines/${slug}`) },
   };
 }
 
@@ -38,16 +39,16 @@ export default async function AirlinePage({ params }: Props) {
   );
 
   // JSON-LD structured data for SEO
+  const pageUrl = canonicalUrl(`/airlines/${slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${airline.name} Airline Policies`,
     description: `Complete policy guide for ${airline.name} (${airline.iataCode})`,
     dateModified: airline.lastVerified,
-    publisher: {
-      "@type": "Organization",
-      name: "FareDecode",
-    },
+    url: pageUrl,
+    author: { "@type": "Organization", name: "FareDecode" },
+    publisher: { "@type": "Organization", name: "FareDecode" },
   };
 
   const breadcrumbs = breadcrumbJsonLd([

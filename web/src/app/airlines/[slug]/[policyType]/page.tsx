@@ -9,7 +9,7 @@ import { POLICY_TYPES } from "@/lib/types";
 import type { PolicyTypeName } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
 import { FlightSearchCTA, LuggageAffiliate, TravelInsuranceCTA } from "@/components/monetization/AffiliateLinks";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string; policyType: string }>;
@@ -33,17 +33,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pt = POLICY_TYPES.find((p) => p.slug === policyType);
   if (!airline || !pt) return { title: "Not Found" };
 
+  const canonical = canonicalUrl(`/airlines/${slug}/${policyType}`);
+
   if (policyType === "baggage") {
     const baggage = getBaggageByAirline(slug);
     return {
-      title: `${airline.name} Baggage Allowance ${2026} — Carry-On & Checked Bag Fees`,
+      title: `${airline.name} Baggage Allowance ${airline.lastVerified.slice(0, 4)} — Carry-On & Checked Bag Fees`,
       description: `${airline.name} (${airline.iataCode}) baggage allowance by cabin class: carry-on size ${baggage?.carryOn.dimensionsCm ?? ""}, checked bag limits, overweight fees, and fare family differences. Updated ${airline.lastVerified}.`,
+      alternates: { canonical },
     };
   }
 
   return {
     title: `${airline.name} ${pt.label} — Fees, Rules & Conditions`,
     description: `${airline.name} (${airline.iataCode}) ${pt.label.toLowerCase()}: fees, conditions, timeframes, and exceptions. Verified data from official airline publications.`,
+    alternates: { canonical },
   };
 }
 
@@ -74,13 +78,18 @@ export default async function PolicyTypePage({ params }: Props) {
   ]);
 
   // Enhanced JSON-LD for baggage pages
+  const pageUrl = canonicalUrl(`/airlines/${slug}/${policyType}`);
+
   const jsonLd = baggage
     ? {
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: `${airline.name} Baggage Allowance ${2026}`,
+        headline: `${airline.name} Baggage Allowance ${airline.lastVerified.slice(0, 4)}`,
         description: `Carry-on and checked baggage allowances for ${airline.name} by cabin class and fare type`,
         dateModified: airline.lastVerified,
+        url: pageUrl,
+        author: { "@type": "Organization", name: "FareDecode" },
+        publisher: { "@type": "Organization", name: "FareDecode" },
       }
     : {
         "@context": "https://schema.org",
@@ -117,7 +126,7 @@ export default async function PolicyTypePage({ params }: Props) {
         <div className="flex items-center gap-3 mb-2">
           <span className="text-3xl">{pt.icon}</span>
           <h1 className="text-3xl font-bold">
-            {airline.name} {baggage ? `Baggage Allowance ${2026}` : pt.label}
+            {airline.name} {baggage ? `Baggage Allowance ${airline.lastVerified.slice(0, 4)}` : pt.label}
           </h1>
         </div>
         <p className="text-muted">
@@ -215,10 +224,17 @@ export default async function PolicyTypePage({ params }: Props) {
                 )}
 
                 {/* Source */}
-                {rule.sourceDocument && (
+                {(rule.sourceDocument || rule.sourceUrl) && (
                   <div className="mt-4 pt-3 border-t border-border">
                     <p className="text-xs text-muted">
-                      Source: {rule.sourceDocument}
+                      Source:{" "}
+                      {rule.sourceUrl ? (
+                        <a href={rule.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                          {rule.sourceDocument || rule.sourceUrl}
+                        </a>
+                      ) : (
+                        rule.sourceDocument
+                      )}
                       {rule.confidence && (
                         <span className="ml-2">
                           &middot; Confidence: {Math.round(rule.confidence * 100)}%

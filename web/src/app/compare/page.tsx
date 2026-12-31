@@ -2,16 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { POLICY_TYPES } from "@/lib/types";
 import { policyRules } from "@/data/policies";
+import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Compare Airline Policies — Side by Side",
   description:
     "Compare airline policies side by side: ADM fees, name change rules, refund policies, cancellation terms, and more across 50+ airlines.",
+  alternates: { canonical: canonicalUrl("/compare") },
 };
 
 export default function ComparePage() {
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Compare", href: "/compare" },
+  ]);
+
   return (
     <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
       <div>
         <h1 className="text-3xl font-bold">Compare Airline Policies</h1>
         <p className="mt-2 text-muted">

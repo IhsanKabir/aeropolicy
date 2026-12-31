@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { airlines } from "@/data/airlines";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "All Airlines — Policies & Rules",
   description:
     "Browse airline policies for 50+ airlines worldwide. ADM rules, name change fees, refund policies, cancellation terms, and baggage allowances.",
+  alternates: { canonical: canonicalUrl("/airlines") },
 };
 
 export default function AirlinesPage() {

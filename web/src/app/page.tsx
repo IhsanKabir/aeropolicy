@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { airlines } from "@/data/airlines";
 import { airports } from "@/data/airports";
 import { routes, penalties } from "@/data/penalties";
 import { POLICY_TYPES } from "@/lib/types";
 import { AdUnit } from "@/components/monetization/AdSense";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd, canonicalUrl } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
+};
 
 export default function HomePage() {
   const airlineCount = airlines.length;

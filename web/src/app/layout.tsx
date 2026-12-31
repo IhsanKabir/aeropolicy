@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { AdSenseScript } from "@/components/monetization/AdSense";
 import { GoogleAnalytics, TravelpayoutsDrive } from "@/components/monetization/Analytics";
+import { MobileNav } from "@/components/MobileNav";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -41,6 +42,12 @@ export const metadata: Metadata = {
     description:
       "Structured, verified airline policy data for travel professionals and travelers worldwide.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "FareDecode — Airline Policies, Airport Taxes & Fare Rules",
+    description:
+      "Structured, verified airline policy data for travel professionals and travelers worldwide.",
+  },
   robots: {
     index: true,
     follow: true,
@@ -49,13 +56,13 @@ export const metadata: Metadata = {
 
 function Header() {
   return (
-    <header className="border-b border-border bg-surface sticky top-0 z-50">
+    <header className="border-b border-border bg-surface sticky top-0 z-50 relative">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-tight">
           <span className="text-accent text-2xl">✈</span>
           <span>FareDecode</span>
         </Link>
-        <div className="flex items-center gap-6 text-sm font-medium">
+        <div className="hidden sm:flex items-center gap-6 text-sm font-medium">
           <Link href="/airlines" className="text-muted hover:text-foreground transition-colors">
             Airlines
           </Link>
@@ -69,6 +76,7 @@ function Header() {
             Compare
           </Link>
         </div>
+        <MobileNav />
       </nav>
     </header>
   );
@@ -119,7 +127,7 @@ function Footer() {
   );
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"

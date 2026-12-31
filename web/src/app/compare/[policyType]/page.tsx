@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { POLICY_TYPES } from "@/lib/types";
 import { getAllPoliciesByType } from "@/data/policies";
 import { airlines } from "@/data/airlines";
+import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ policyType: string }>;
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${pt.label} Comparison — All Airlines`,
     description: `Compare ${pt.label.toLowerCase()} across airlines: fees, conditions, timeframes, and penalties side by side.`,
+    alternates: { canonical: canonicalUrl(`/compare/${policyType}`) },
   };
 }
 
@@ -38,8 +40,19 @@ export default async function ComparisonPage({ params }: Props) {
     byAirline[p.airlineSlug].push(p);
   }
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Compare", href: "/compare" },
+    { name: pt.label, href: `/compare/${policyType}` },
+  ]);
+
   return (
     <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
+
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted">
         <Link href="/" className="hover:text-foreground">Home</Link>

@@ -4,7 +4,7 @@
  */
 export function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  if (!gaId) return null;
+  if (!gaId || !/^G-[A-Z0-9]+$/.test(gaId)) return null;
 
   return (
     <>
@@ -29,7 +29,7 @@ export function GoogleAnalytics() {
  */
 export function TravelpayoutsDrive() {
   const marker = process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER;
-  if (!marker) return null;
+  if (!marker || !/^\d+$/.test(marker)) return null;
 
   return (
     <script

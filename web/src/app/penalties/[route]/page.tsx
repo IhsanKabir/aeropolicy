@@ -11,7 +11,7 @@ import {
 import { getAirportByCode } from "@/data/airports";
 import { AdUnit } from "@/components/monetization/AdSense";
 import { TravelInsuranceCTA, RouteFlightSearch } from "@/components/monetization/AffiliateLinks";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ route: string }>;
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${route.origin}-${route.destination} Fare Penalties — Reissue & Refund by Airline`,
     description: `Compare reissue and refund penalties for ${route.origin} to ${route.destination} across ${route.carrierCount} airlines. Before-24h, within-24h, and no-show penalty amounts by fare class.`,
+    alternates: { canonical: canonicalUrl(`/penalties/${routeSlug}`) },
   };
 }
 
@@ -51,12 +52,16 @@ export default async function RoutePenaltyPage({ params }: Props) {
   const destAirport = getAirportByCode(route.destination);
 
   // JSON-LD
+  const pageUrl = canonicalUrl(`/penalties/${routeSlug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${route.origin}-${route.destination} Fare Penalties`,
     description: `Reissue and refund penalty comparison for ${route.origin} to ${route.destination}`,
-    dateModified: "2026-12-30",
+    dateModified: "2026-12-31",
+    url: pageUrl,
+    author: { "@type": "Organization", name: "FareDecode" },
+    publisher: { "@type": "Organization", name: "FareDecode" },
   };
 
   const breadcrumbs = breadcrumbJsonLd([

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { airports } from "@/data/airports";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Airport Tax Rates — All Airports",
   description:
     "Look up airport tax breakdowns for airports worldwide. Tax codes, amounts, categories, and effective dates extracted from GDS data.",
+  alternates: { canonical: canonicalUrl("/airports") },
 };
 
 export default function AirportsPage() {

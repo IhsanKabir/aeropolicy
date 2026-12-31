@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { routes, penalties, getCarrierName, getAllPenaltyCarriers } from "@/data/penalties";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Fare Penalties by Route — Reissue & Refund Charges",
   description:
-    "Compare reissue and refund penalties across airlines for popular routes from Bangladesh. Before-24h, within-24h, and no-show penalty amounts by carrier and fare class.",
+    "Compare reissue and refund penalties across airlines for popular international routes. Before-24h, within-24h, and no-show penalty amounts by carrier and fare class.",
+  alternates: { canonical: canonicalUrl("/penalties") },
 };
 
 export default function PenaltiesPage() {
@@ -28,10 +30,16 @@ export default function PenaltiesPage() {
     )
   );
 
+  const categorizedSlugs = new Set(
+    [...meRoutes, ...asiaRoutes, ...saRoutes].map((r) => r.slug)
+  );
+  const otherRoutes = routes.filter((r) => !categorizedSlugs.has(r.slug));
+
   const groups = [
     { label: "Middle East", routes: meRoutes },
     { label: "South & Southeast Asia", routes: asiaRoutes },
     { label: "South Asia & Indian Subcontinent", routes: saRoutes },
+    { label: "Other Routes", routes: otherRoutes },
   ];
 
   return (
