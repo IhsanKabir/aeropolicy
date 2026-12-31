@@ -28,6 +28,15 @@ export const airports: Airport[] = [
   { code: "KTM", name: "Tribhuvan International Airport", city: "Kathmandu", country: "Nepal", taxCount: 5 },
   { code: "DMM", name: "King Fahd International Airport", city: "Dammam", country: "Saudi Arabia", taxCount: 4 },
   { code: "MAA", name: "Chennai International Airport", city: "Chennai", country: "India", taxCount: 5 },
+  // High-traffic global airports
+  { code: "IST", name: "Istanbul Airport", city: "Istanbul", country: "Turkey", taxCount: 5 },
+  { code: "HND", name: "Tokyo Haneda Airport", city: "Tokyo", country: "Japan", taxCount: 5 },
+  { code: "ATL", name: "Hartsfield-Jackson Atlanta International Airport", city: "Atlanta", country: "United States", taxCount: 5 },
+  { code: "CDG", name: "Charles de Gaulle Airport", city: "Paris", country: "France", taxCount: 5 },
+  { code: "FRA", name: "Frankfurt Airport", city: "Frankfurt", country: "Germany", taxCount: 5 },
+  { code: "ICN", name: "Incheon International Airport", city: "Seoul", country: "South Korea", taxCount: 5 },
+  { code: "LAX", name: "Los Angeles International Airport", city: "Los Angeles", country: "United States", taxCount: 5 },
+  { code: "ORD", name: "O'Hare International Airport", city: "Chicago", country: "United States", taxCount: 5 },
 ];
 
 /** Airport tax data — populated from GDS/TravelportAuto exports */
@@ -205,6 +214,62 @@ export const airportTaxes: AirportTax[] = [
   { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "WO", taxName: "Aviation Security Fee", amount: 150.00, currency: "INR", category: "Security", status: "current", effectiveFrom: "2024-01-01" },
   { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "K3", taxName: "GST on Air Ticket", amount: 0, currency: "INR", category: "Government", status: "current", effectiveFrom: "2024-01-01", condition: "5% of base fare" },
   { airportCode: "MAA", airportName: "Chennai Intl", country: "India", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 400.00, currency: "INR", category: "Airport", status: "current", effectiveFrom: "2024-01-01", condition: "Carrier-imposed, varies by airline" },
+
+  // ── IST - Istanbul ────────────────────────────────────────────────
+  { airportCode: "IST", airportName: "Istanbul Airport", country: "Turkey", taxCode: "TR", taxName: "Passenger Service Charge", amount: 15.00, currency: "EUR", category: "Airport", status: "current" },
+  { airportCode: "IST", airportName: "Istanbul Airport", country: "Turkey", taxCode: "YR", taxName: "Carrier Surcharge", amount: 25.00, currency: "EUR", category: "Airport", status: "current", condition: "Varies by carrier" },
+  { airportCode: "IST", airportName: "Istanbul Airport", country: "Turkey", taxCode: "ZQ", taxName: "Security Fee", amount: 5.50, currency: "EUR", category: "Security", status: "current" },
+  { airportCode: "IST", airportName: "Istanbul Airport", country: "Turkey", taxCode: "TP", taxName: "Turkey Departure Tax", amount: 8.00, currency: "EUR", category: "Government", status: "current" },
+  { airportCode: "IST", airportName: "Istanbul Airport", country: "Turkey", taxCode: "OG", taxName: "Terminal Service Charge", amount: 6.50, currency: "EUR", category: "Airport", status: "current" },
+
+  // ── HND - Tokyo Haneda ────────────────────────────────────────────
+  { airportCode: "HND", airportName: "Tokyo Haneda", country: "Japan", taxCode: "SW", taxName: "Passenger Service Facility Charge", amount: 2670.00, currency: "JPY", category: "Airport", status: "current" },
+  { airportCode: "HND", airportName: "Tokyo Haneda", country: "Japan", taxCode: "OI", taxName: "Passenger Security Service Charge", amount: 100.00, currency: "JPY", category: "Security", status: "current" },
+  { airportCode: "HND", airportName: "Tokyo Haneda", country: "Japan", taxCode: "JP", taxName: "International Tourist Tax", amount: 1000.00, currency: "JPY", category: "Government", status: "current" },
+  { airportCode: "HND", airportName: "Tokyo Haneda", country: "Japan", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 5000.00, currency: "JPY", category: "Airport", status: "current", condition: "Varies by carrier and route" },
+  { airportCode: "HND", airportName: "Tokyo Haneda", country: "Japan", taxCode: "OW", taxName: "Terminal Usage Fee", amount: 1500.00, currency: "JPY", category: "Airport", status: "current" },
+
+  // ── ATL - Atlanta ─────────────────────────────────────────────────
+  { airportCode: "ATL", airportName: "Hartsfield-Jackson Atlanta Intl", country: "United States", taxCode: "US", taxName: "Transportation Tax", amount: 0, currency: "USD", category: "Government", status: "current", condition: "7.5% of base fare" },
+  { airportCode: "ATL", airportName: "Hartsfield-Jackson Atlanta Intl", country: "United States", taxCode: "ZP", taxName: "Flight Segment Tax", amount: 4.80, currency: "USD", category: "Government", status: "current" },
+  { airportCode: "ATL", airportName: "Hartsfield-Jackson Atlanta Intl", country: "United States", taxCode: "AY", taxName: "September 11 Security Fee", amount: 5.60, currency: "USD", category: "Security", status: "current" },
+  { airportCode: "ATL", airportName: "Hartsfield-Jackson Atlanta Intl", country: "United States", taxCode: "XF", taxName: "Passenger Facility Charge", amount: 4.50, currency: "USD", category: "Airport", status: "current" },
+  { airportCode: "ATL", airportName: "Hartsfield-Jackson Atlanta Intl", country: "United States", taxCode: "XA", taxName: "APHIS User Fee", amount: 3.96, currency: "USD", category: "Government", status: "current", condition: "International arrivals only" },
+
+  // ── CDG - Paris ───────────────────────────────────────────────────
+  { airportCode: "CDG", airportName: "Charles de Gaulle", country: "France", taxCode: "FR", taxName: "Civil Aviation Tax", amount: 7.04, currency: "EUR", category: "Government", status: "current" },
+  { airportCode: "CDG", airportName: "Charles de Gaulle", country: "France", taxCode: "QX", taxName: "Passenger Service Charge", amount: 12.78, currency: "EUR", category: "Airport", status: "current" },
+  { airportCode: "CDG", airportName: "Charles de Gaulle", country: "France", taxCode: "IZ", taxName: "Solidarity Tax", amount: 1.13, currency: "EUR", category: "Government", status: "current", condition: "EU destinations; higher for non-EU" },
+  { airportCode: "CDG", airportName: "Charles de Gaulle", country: "France", taxCode: "YQ", taxName: "Carrier Surcharge", amount: 30.00, currency: "EUR", category: "Airport", status: "current", condition: "Varies by carrier" },
+  { airportCode: "CDG", airportName: "Charles de Gaulle", country: "France", taxCode: "RA", taxName: "Airport Security Fee", amount: 4.30, currency: "EUR", category: "Security", status: "current" },
+
+  // ── FRA - Frankfurt ───────────────────────────────────────────────
+  { airportCode: "FRA", airportName: "Frankfurt Airport", country: "Germany", taxCode: "DE", taxName: "German Air Transport Tax", amount: 12.73, currency: "EUR", category: "Government", status: "current", condition: "Short-haul; EUR 32.21 medium; EUR 58.06 long-haul" },
+  { airportCode: "FRA", airportName: "Frankfurt Airport", country: "Germany", taxCode: "RA", taxName: "Aviation Security Charge", amount: 10.50, currency: "EUR", category: "Security", status: "current" },
+  { airportCode: "FRA", airportName: "Frankfurt Airport", country: "Germany", taxCode: "QO", taxName: "Passenger Service Charge", amount: 15.40, currency: "EUR", category: "Airport", status: "current" },
+  { airportCode: "FRA", airportName: "Frankfurt Airport", country: "Germany", taxCode: "YQ", taxName: "Carrier Surcharge", amount: 25.00, currency: "EUR", category: "Airport", status: "current", condition: "Varies by carrier" },
+  { airportCode: "FRA", airportName: "Frankfurt Airport", country: "Germany", taxCode: "OY", taxName: "Noise Charge", amount: 3.00, currency: "EUR", category: "Airport", status: "current" },
+
+  // ── ICN - Seoul Incheon ───────────────────────────────────────────
+  { airportCode: "ICN", airportName: "Incheon Intl", country: "South Korea", taxCode: "BP", taxName: "Passenger Service Charge", amount: 28000.00, currency: "KRW", category: "Airport", status: "current" },
+  { airportCode: "ICN", airportName: "Incheon Intl", country: "South Korea", taxCode: "KR", taxName: "International Passenger Duty", amount: 10000.00, currency: "KRW", category: "Government", status: "current" },
+  { airportCode: "ICN", airportName: "Incheon Intl", country: "South Korea", taxCode: "OI", taxName: "Security Service Charge", amount: 1500.00, currency: "KRW", category: "Security", status: "current" },
+  { airportCode: "ICN", airportName: "Incheon Intl", country: "South Korea", taxCode: "YQ", taxName: "Fuel Surcharge", amount: 50000.00, currency: "KRW", category: "Airport", status: "current", condition: "Varies by carrier and route" },
+  { airportCode: "ICN", airportName: "Incheon Intl", country: "South Korea", taxCode: "E9", taxName: "Tourism Promotion Fund", amount: 10000.00, currency: "KRW", category: "Government", status: "current" },
+
+  // ── LAX - Los Angeles ─────────────────────────────────────────────
+  { airportCode: "LAX", airportName: "Los Angeles Intl", country: "United States", taxCode: "US", taxName: "Transportation Tax", amount: 0, currency: "USD", category: "Government", status: "current", condition: "7.5% of base fare" },
+  { airportCode: "LAX", airportName: "Los Angeles Intl", country: "United States", taxCode: "ZP", taxName: "Flight Segment Tax", amount: 4.80, currency: "USD", category: "Government", status: "current" },
+  { airportCode: "LAX", airportName: "Los Angeles Intl", country: "United States", taxCode: "AY", taxName: "September 11 Security Fee", amount: 5.60, currency: "USD", category: "Security", status: "current" },
+  { airportCode: "LAX", airportName: "Los Angeles Intl", country: "United States", taxCode: "XF", taxName: "Passenger Facility Charge", amount: 4.50, currency: "USD", category: "Airport", status: "current" },
+  { airportCode: "LAX", airportName: "Los Angeles Intl", country: "United States", taxCode: "XA", taxName: "APHIS User Fee", amount: 3.96, currency: "USD", category: "Government", status: "current", condition: "International arrivals only" },
+
+  // ── ORD - Chicago O'Hare ──────────────────────────────────────────
+  { airportCode: "ORD", airportName: "O'Hare Intl", country: "United States", taxCode: "US", taxName: "Transportation Tax", amount: 0, currency: "USD", category: "Government", status: "current", condition: "7.5% of base fare" },
+  { airportCode: "ORD", airportName: "O'Hare Intl", country: "United States", taxCode: "ZP", taxName: "Flight Segment Tax", amount: 4.80, currency: "USD", category: "Government", status: "current" },
+  { airportCode: "ORD", airportName: "O'Hare Intl", country: "United States", taxCode: "AY", taxName: "September 11 Security Fee", amount: 5.60, currency: "USD", category: "Security", status: "current" },
+  { airportCode: "ORD", airportName: "O'Hare Intl", country: "United States", taxCode: "XF", taxName: "Passenger Facility Charge", amount: 4.50, currency: "USD", category: "Airport", status: "current" },
+  { airportCode: "ORD", airportName: "O'Hare Intl", country: "United States", taxCode: "XA", taxName: "APHIS User Fee", amount: 3.96, currency: "USD", category: "Government", status: "current", condition: "International arrivals only" },
 ];
 
 export function getAirportByCode(code: string): Airport | undefined {
